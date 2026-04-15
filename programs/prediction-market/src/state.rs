@@ -1,18 +1,20 @@
 use anchor_lang::prelude::*;
-#[derive(AnchorSerialize, AnchorDeserialize, Clone, Debug, PartialEq, Eq)]
+
+#[derive(AnchorSerialize, AnchorDeserialize, Clone, Debug, PartialEq, Eq, InitSpace)]
 pub enum WinningOutcome {
     OutcomeA,
     OutcomeB,
     Neither,
 }
 
-#[derive(Accounts)]
+#[account]
+#[derive(InitSpace)]
 pub struct Market {
     pub authority: Pubkey,
-    pub market_id: u32,
+    pub market_id: u64,
     pub settlement_deadline: i64,
     pub is_settled: bool,
-    pub winning_outcome: WinningOutcome,
+    pub winning_outcome: Option<WinningOutcome>,
     pub total_collateral_locked: u64,
     pub outcome_a_mint: Pubkey,
     pub outcome_b_mint: Pubkey,

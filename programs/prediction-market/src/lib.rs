@@ -1,19 +1,26 @@
 use anchor_lang::prelude::*;
-pub mod errors;
+pub mod error;
 pub mod instructions;
 pub mod state;
-use state::*;
+pub use instructions::*;
+pub use state::*;
 declare_id!("7RdJu59o8q4mpf9BbW4nsQrCqGohj9vSGUxyieTD4Mrh");
 
 #[program]
 pub mod prediction_market {
+    // use crate::init_market::__cpi_client_accounts_init_market::InitMarket;
+
     use super::*;
 
-    pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
+    pub fn initialize(
+        ctx: Context<InitMarket>,
+        settlement_time: i64,
+        market_id: u64,
+    ) -> Result<()> {
+        ctx.accounts
+            .process_init_market(market_id, settlement_time, ctx.bumps.market)?;
+
         msg!("Greetings from: {:?}", ctx.program_id);
         Ok(())
     }
 }
-
-#[derive(Accounts)]
-pub struct Initialize {}
