@@ -39,4 +39,9 @@ pub mod prediction_market {
         ctx.accounts.process_settle(winning_outcome)?;
         Ok(())
     }
+
+    pub fn claim_winnings(ctx: Context<ClaimWinnings>, amount: u64) -> Result<()> {
+        ctx.accounts.process_claim_winnings(amount)?;
+        Ok(())
+    }
 }

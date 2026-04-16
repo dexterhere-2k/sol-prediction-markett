@@ -1,4 +1,4 @@
-use crate::state::*;
+use crate::{error::PredictionMarketError, state::*};
 use anchor_lang::prelude::*;
 use anchor_spl::token_interface::{Mint, TokenAccount, TokenInterface};
 
@@ -59,7 +59,10 @@ impl<'info> InitMarket<'info> {
         bump: u8,
     ) -> Result<()> {
         let market = &mut self.market;
-        // require!(settlement_deadline > Clock::get()?.unix_timestamp, "p")?;
+        require!(
+            settlement_deadline > Clock::get()?.unix_timestamp,
+            PredictionMarketError::MarketHasExpired
+        );
         market.authority = self.authority.key();
         market.market_id = market_id;
         market.settlement_deadline = settlement_deadline;
