@@ -31,4 +31,12 @@ pub mod prediction_market {
         ctx.accounts.merge(amount)?;
         Ok(())
     }
+
+    pub fn settle_market(
+        ctx: Context<SettleMarket>,
+        winning_outcome: WinningOutcome,
+    ) -> Result<()> {
+        ctx.accounts.process_settle(winning_outcome)?;
+        Ok(())
+    }
 }

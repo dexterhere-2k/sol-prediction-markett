@@ -11,4 +11,6 @@ pub enum PredictionMarketError {
     AmountMustBeGreaterThanZero,
     #[msg("Overflow")]
     Overflow,
+    #[msg("Invalid winning mint")]
+    InvalidWinningMint,
 }
