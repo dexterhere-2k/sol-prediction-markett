@@ -23,4 +23,8 @@ pub mod prediction_market {
         msg!("Greetings from: {:?}", ctx.program_id);
         Ok(())
     }
+    pub fn split_token(ctx: Context<SplitToken>, amount: u64) -> Result<()> {
+        ctx.accounts.split(amount)?;
+        Ok(())
+    }
 }
