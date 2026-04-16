@@ -27,4 +27,8 @@ pub mod prediction_market {
         ctx.accounts.split(amount)?;
         Ok(())
     }
+    pub fn merge_token(ctx: Context<MergeToken>, amount: u64) -> Result<()> {
+        ctx.accounts.merge(amount)?;
+        Ok(())
+    }
 }
